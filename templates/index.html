@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Agent RAG — AI 求职助手</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="dot"></span>
+            Job Agent RAG
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-page="chat">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>AI 对话</span>
+            </button>
+            <button class="nav-btn" data-page="upload">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <polyline points="9 15 12 12 15 15"/>
+                </svg>
+                <span>知识库上传</span>
+            </button>
+            <button class="nav-btn" data-page="jd-match">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                    <rect x="9" y="3" width="6" height="4" rx="1"/>
+                    <path d="M9 14l2 2 4-4"/>
+                </svg>
+                <span>JD 匹配分析</span>
+            </button>
+            <button class="nav-btn" data-page="interview">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+                <span>模拟面试</span>
+            </button>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="nav-btn" data-page="settings">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>设置</span>
+            </button>
+            <div class="sidebar-footer">v0.9</div>
+        </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <main class="main">
+
+        <!-- Page: Chat -->
+        <section class="page active" id="page-chat">
+            <div class="chat-messages" id="chat-messages">
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <h2>Job Agent RAG</h2>
+                    <p>AI 求职助手 — 试试问我关于求职的问题</p>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <div class="chat-toolbar">
+                    <button class="mode-btn active" data-mode="chat">普通对话</button>
+                    <button class="mode-btn" data-mode="rag">RAG 知识库</button>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" id="chat-input" placeholder="输入消息，Enter 发送..." autofocus>
+                    <button id="chat-send">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Upload -->
+        <section class="page" id="page-upload">
+            <div class="upload-container">
+                <h2>上传文档到知识库</h2>
+                <p class="page-subtitle">上传 PDF 或 TXT 文件，自动嵌入向量库</p>
+                <div class="upload-zone" id="upload-zone">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <polyline points="9 15 12 12 15 15"/>
+                    </svg>
+                    <p>点击或拖拽文件到此处</p>
+                    <p class="hint">支持 .pdf / .txt</p>
+                    <input type="file" id="upload-file-input" accept=".pdf,.txt" hidden>
+                </div>
+                <div class="upload-result" id="upload-result" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- Page: JD Match -->
+        <section class="page" id="page-jd-match">
+            <div class="jd-match-container">
+                <h2>JD-简历匹配分析</h2>
+                <p class="page-subtitle">上传岗位 JD 和个人简历，AI 帮你分析匹配度</p>
+                <div class="jd-upload-row">
+                    <div class="file-upload-card" id="jd-upload-card">
+                        <p class="label">上传岗位 JD</p>
+                        <p class="filename" id="jd-filename">点击选择文件</p>
+                        <input type="file" id="jd-file-input" accept=".pdf,.txt" hidden>
+                    </div>
+                    <div class="file-upload-card" id="resume-upload-card">
+                        <p class="label">上传个人简历</p>
+                        <p class="filename" id="resume-filename">点击选择文件</p>
+                        <input type="file" id="resume-file-input" accept=".pdf,.txt" hidden>
+                    </div>
+                </div>
+                <button class="analyze-btn" id="analyze-btn" disabled>开始分析</button>
+                <div class="analysis-result" id="analysis-result" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- Page: Interview -->
+        <section class="page" id="page-interview">
+            <div class="interview-container">
+                <div class="interview-start" id="interview-start">
+                    <h2>模拟技术面试</h2>
+                    <p>输入你感兴趣的岗位方向，AI 面试官将进行多轮技术面试</p>
+                    <input type="text" id="interview-direction" placeholder="例如：前端开发、后端开发、数据分析...">
+                    <button id="interview-start-btn">开始面试</button>
+                </div>
+                <div class="interview-chat" id="interview-chat" style="display:none;"></div>
+                <div class="interview-input-row" id="interview-input-row" style="display:none;">
+                    <input type="text" id="interview-answer" placeholder="输入你的回答...">
+                    <button id="interview-send-btn">发送</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Settings -->
+        <section class="page" id="page-settings">
+            <div class="settings-container">
+                <h2>API 设置</h2>
+                <p class="page-subtitle">配置自定义 LLM API 参数，数据仅保存在浏览器本地。</p>
+                <div class="settings-card">
+                    <div class="setting-group">
+                        <label for="setting-api-key">API 密钥</label>
+                        <input type="password" id="setting-api-key" placeholder="sk-...">
+                        <span class="setting-hint">支持 DeepSeek 或 OpenAI 兼容接口的 API Key</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="setting-base-url">接口地址</label>
+                        <input type="text" id="setting-base-url" placeholder="https://api.deepseek.com">
+                        <span class="setting-hint">LLM API 端点地址，留空则使用默认 DeepSeek</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="setting-model">模型名称</label>
+                        <input type="text" id="setting-model" placeholder="deepseek-chat">
+                        <span class="setting-hint">模型名称，留空则使用默认 deepseek-chat</span>
+                    </div>
+                    <div class="settings-actions">
+                        <div>
+                            <button id="settings-save" class="btn-primary">保存设置</button>
+                            <button id="settings-clear" class="btn-secondary">清除</button>
+                        </div>
+                        <span class="settings-status" id="settings-status">使用 .env 默认配置</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

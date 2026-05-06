@@ -1,0 +1,704 @@
+/* ===== Job Agent RAG — Professional Dark Theme ===== */
+
+:root {
+    --sidebar-w: 260px;
+    --bg-primary: #343541;
+    --bg-sidebar: #202123;
+    --bg-card: #444654;
+    --bg-input: #40414f;
+    --bg-hover: #2b2c36;
+    --border: #4d4d4f;
+    --text-primary: #ececf1;
+    --text-secondary: #b4b4bb;
+    --text-muted: #8e8ea0;
+    --accent: #19c37d;
+    --accent-hover: #1a7f5a;
+    --danger: #ef4444;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-logo {
+    padding: 16px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.3px;
+}
+
+.sidebar-logo .dot {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-bottom {
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-footer {
+    padding: 8px 4px 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+    width: 100%;
+}
+
+.nav-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.nav-btn.active { background: var(--bg-card); color: var(--text-primary); font-weight: 500; }
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+.nav-btn:hover .nav-icon,
+.nav-btn.active .nav-icon { opacity: 1; }
+
+/* ===== Main ===== */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.page { display: none; flex-direction: column; height: 100%; }
+.page.active { display: flex; }
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* ===== Chat Page ===== */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+.message {
+    display: flex;
+    padding: 20px 10%;
+    gap: 16px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message.user { background: var(--bg-primary); }
+.message.assistant { background: var(--bg-card); }
+
+.msg-avatar {
+    width: 32px; height: 32px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+}
+
+.message.user .msg-avatar { background: #8b5cf6; color: #fff; }
+.message.assistant .msg-avatar { background: var(--accent); color: #fff; }
+
+.msg-content { flex: 1; line-height: 1.65; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
+.msg-content h3 { margin: 12px 0 6px; font-size: 16px; color: var(--accent); }
+.msg-content strong { color: var(--text-primary); }
+
+.sources-badge {
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(25,195,125,0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    gap: 12px;
+    padding-bottom: 80px;
+}
+
+.empty-icon {
+    opacity: 0.25;
+    color: var(--text-secondary);
+}
+
+.empty-state h2 { font-size: 22px; color: var(--text-secondary); }
+
+.chat-input-area {
+    padding: 16px 10% 24px;
+    background: var(--bg-primary);
+}
+
+.chat-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.mode-btn {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.mode-btn:hover { border-color: var(--text-muted); color: var(--text-primary); }
+.mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.chat-input-row {
+    display: flex;
+    gap: 8px;
+    background: var(--bg-input);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.chat-input-row:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(25,195,125,0.15);
+}
+
+.chat-input-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.chat-input-row input::placeholder { color: var(--text-muted); }
+
+.chat-input-row button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-input-row button:hover { background: var(--accent-hover); }
+.chat-input-row button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== Upload Page ===== */
+.upload-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    gap: 20px;
+}
+
+.upload-container h2 {
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+
+.upload-icon {
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+.upload-zone {
+    width: 100%;
+    max-width: 500px;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 48px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--accent);
+    background: rgba(25,195,125,0.05);
+}
+
+.upload-zone p { color: var(--text-secondary); font-size: 14px; }
+.upload-zone .hint { color: var(--text-muted); font-size: 12px; margin-top: 0; }
+
+.upload-result {
+    width: 100%;
+    max-width: 500px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.result-row:last-child { border: none; }
+.result-row .label { color: var(--text-muted); }
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge.success { background: rgba(25,195,125,0.15); color: var(--accent); }
+
+/* ===== JD Match Page ===== */
+.jd-match-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 10%;
+}
+
+.jd-match-container h2 {
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.jd-upload-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.file-upload-card {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.file-upload-card:hover, .file-upload-card.has-file {
+    border-color: var(--accent);
+    background: rgba(25,195,125,0.05);
+}
+
+.file-upload-card .label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.file-upload-card .filename { font-size: 14px; color: var(--accent); font-weight: 500; }
+
+.analyze-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 24px;
+}
+
+.analyze-btn:hover { background: var(--accent-hover); }
+.analyze-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.analysis-result {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px;
+    line-height: 1.75;
+    font-size: 14px;
+    animation: fadeIn 0.3s ease;
+    white-space: pre-wrap;
+}
+
+.analysis-result h3 { color: var(--accent); margin: 16px 0 8px; font-size: 16px; }
+.analysis-result strong { color: var(--text-primary); }
+
+/* ===== Interview Page ===== */
+.interview-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.interview-start {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 40px;
+}
+
+.interview-start h2 { font-size: 22px; color: var(--text-secondary); }
+.interview-start p { color: var(--text-muted); font-size: 14px; }
+
+.interview-start input {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.interview-start input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(25,195,125,0.15);
+}
+
+.interview-start button {
+    padding: 12px 32px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.interview-start button:hover { background: var(--accent-hover); }
+
+.interview-chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 10%;
+}
+
+.interview-msg {
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    animation: fadeIn 0.3s ease;
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 85%;
+}
+
+.interview-msg.interviewer {
+    background: var(--bg-card);
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+}
+
+.interview-msg.candidate {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.interview-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 16px 10% 24px;
+    background: var(--bg-primary);
+}
+
+.interview-input-row input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.interview-input-row input:focus { border-color: var(--accent); }
+
+.interview-input-row button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.interview-input-row button:hover { background: var(--accent-hover); }
+.interview-input-row button:disabled { opacity: 0.5; }
+
+/* ===== Settings Page ===== */
+.settings-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 10%;
+    max-width: 700px;
+}
+
+.settings-container h2 {
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.settings-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-top: 24px;
+}
+
+.setting-group {
+    margin-bottom: 20px;
+}
+
+.setting-group:last-of-type { margin-bottom: 24px; }
+
+.setting-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.setting-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: "SF Mono", "Fira Code", monospace;
+}
+
+.setting-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(25,195,125,0.12);
+}
+
+.setting-group input::placeholder { color: var(--text-muted); font-family: inherit; }
+
+.setting-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 4px;
+}
+
+.settings-actions > div {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-primary {
+    padding: 10px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.btn-secondary:hover { border-color: var(--text-muted); color: var(--text-primary); }
+
+.settings-status {
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.settings-status.saved { color: var(--accent); }
+
+/* ===== Toast ===== */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ===== Loading ===== */
+.spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-msg {
+    padding: 20px 10%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .sidebar { width: 60px; }
+    .sidebar-logo { font-size: 0; gap: 0; justify-content: center; }
+    .sidebar-logo .dot { width: 8px; height: 8px; }
+    .nav-btn span, .sidebar-bottom .sidebar-footer { display: none; }
+    .nav-btn { justify-content: center; padding: 12px; }
+    .nav-icon { width: 20px; height: 20px; }
+    .sidebar-bottom { padding: 8px; }
+    .message { padding: 16px 16px; }
+    .chat-input-area { padding: 12px 16px 20px; }
+    .jd-upload-row { grid-template-columns: 1fr; }
+    .jd-match-container { padding: 20px 16px; }
+    .interview-msg { max-width: 95%; }
+    .settings-container { padding: 20px 16px; }
+}
